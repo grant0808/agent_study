@@ -1,0 +1,7 @@
+# 실행 미검증: 이미지 태그는 작성 시점 기준으로 고정했다. 실행 전 docker hub에서 태그가 있는지 확인한다.
+# 루트에서: docker compose -f 03_database/03_qdrant/shared/docker-compose.yml up -d   (종료: down)
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.15.1   # qdrant-client 1.15.1과 맞춤
+    ports: ["6333:6333", "6334:6334"]
+    volumes: ["../../../storage/03_database__03_qdrant__server:/qdrant/storage"]

@@ -1,0 +1,21 @@
+# 실행 미검증: 이미지 태그는 작성 시점 기준으로 고정했다. 실행 전 docker hub에서 태그가 있는지 확인한다.
+# 루트에서: docker compose -f 03_database/04_milvus/shared/docker-compose.yml up -d   (종료: down)
+# Milvus standalone = etcd(메타데이터) + minio(객체 저장소) + milvus. 공식 standalone compose를 줄인 것.
+services:
+  etcd:
+    image: quay.io/coreos/etcd:v3.5.18
+    environment: [ETCD_AUTO_COMPACTION_MODE=revision, ETCD_AUTO_COMPACTION_RETENTION=1000, ETCD_QUOTA_BACKEND_BYTES=4294967296]
+    command: etcd -advertise-client-urls=http://127.0.0.1:2379 -listen-client-urls http://0.0.0.0:2379 --data-dir /etcd
+    volumes: ["../../../storage/03_database__04_milvus__server/etcd:/etcd"]
+  minio:
+    image: minio/minio:RELEASE.2024-12-18T13-15-44Z
+    environment: [MINIO_ACCESS_KEY=minioadmin, MINIO_SECRET_KEY=minioadmin]
+    command: minio server /minio_data
+    volumes: ["../../../storage/03_database__04_milvus__server/minio:/minio_data"]
+  milvus:
+    image: milvusdb/milvus:v2.5.4
+    command: ["milvus", "run", "standalone"]
+    environment: [ETCD_ENDPOINTS=etcd:2379, MINIO_ADDRESS=minio:9000]
+    ports: ["19530:19530", "9091:9091"]
+    depends_on: [etcd, minio]
+    volumes: ["../../../storage/03_database__04_milvus__server/milvus:/var/lib/milvus"]

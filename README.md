@@ -51,7 +51,7 @@ uv run python 04_rag/01_vector_rag/langchain/main.py
 
 ### 01_parsing — 문서 파싱
 - [x] 01_loaders — txt/md/html/pdf 로더
-- [ ] 02_pdf_layout_tables — 레이아웃·표를 살리는 PDF 파싱 (pymupdf4llm, docling)
+- [x] 02_pdf_layout_tables — 레이아웃·표를 살리는 PDF 파싱 (pymupdf4llm, docling)
 - [x] 03_metadata_extraction — 메타데이터 추출과 필터링
 
 ### 02_chunking — 청킹

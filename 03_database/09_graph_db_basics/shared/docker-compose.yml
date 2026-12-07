@@ -1,0 +1,10 @@
+# 실행 미검증: 이미지 태그는 작성 시점 기준으로 고정했다. 실행 전 docker hub에서 태그가 있는지 확인한다.
+# 루트에서: docker compose -f 03_database/09_graph_db_basics/shared/docker-compose.yml up -d   (종료: down)
+services:
+  neo4j:
+    image: neo4j:5.26.0
+    ports: ["7474:7474", "7687:7687"]   # 7474 브라우저 UI, 7687 bolt
+    environment:
+      NEO4J_AUTH: neo4j/study-password   # .env.example의 NEO4J_PASSWORD와 같은 학습용 값
+      NEO4J_PLUGINS: '["apoc"]'          # LangChain 스키마 조회가 APOC를 쓴다
+    volumes: ["../../../storage/03_database__09_graph_db_basics__neo4j:/data"]

@@ -44,9 +44,9 @@ uv run python 04_rag/01_vector_rag/langchain/main.py
 완료한 주제는 체크한다.
 
 ### 00_basics — 기초
-- [ ] 01_llm_and_prompt — 챗 모델 호출, 프롬프트 템플릿, 스트리밍
-- [ ] 02_structured_output — Pydantic으로 구조화된 출력 받기
-- [ ] 03_embeddings_vectorstore — 임베딩, 유사도, 벡터 저장소 기본
+- [x] 01_llm_and_prompt — 챗 모델 호출, 프롬프트 템플릿, 스트리밍
+- [x] 02_structured_output — Pydantic으로 구조화된 출력 받기
+- [x] 03_embeddings_vectorstore — 임베딩, 유사도, 벡터 저장소 기본
 - [x] 04_bi_vs_cross_encoder — Bi-encoder(질문·문서 따로 임베딩해 빠른 검색)와 Cross-encoder(질문·문서 쌍을 함께 넣어 정밀 점수화)의 원리, 정확도·속도 비교, "Bi-encoder로 후보 검색 → Cross-encoder로 재순위화" 2단계 구조
 
 ### 01_parsing — 문서 파싱

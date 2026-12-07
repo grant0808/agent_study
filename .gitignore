@@ -1,0 +1,9 @@
+.venv/
+.env
+__pycache__/
+_workspace/
+# 실행 중 생성되는 벡터 DB·인덱스
+storage/
+*_db/
+# 내려받은 벤치마크 원본
+data/benchmarks/

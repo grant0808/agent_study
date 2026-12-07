@@ -50,7 +50,7 @@ uv run python 04_rag/01_vector_rag/langchain/main.py
 - [x] 04_bi_vs_cross_encoder — Bi-encoder(질문·문서 따로 임베딩해 빠른 검색)와 Cross-encoder(질문·문서 쌍을 함께 넣어 정밀 점수화)의 원리, 정확도·속도 비교, "Bi-encoder로 후보 검색 → Cross-encoder로 재순위화" 2단계 구조
 
 ### 01_parsing — 문서 파싱
-- [ ] 01_loaders — txt/md/html/pdf 로더
+- [x] 01_loaders — txt/md/html/pdf 로더
 - [ ] 02_pdf_layout_tables — 레이아웃·표를 살리는 PDF 파싱 (pymupdf4llm, docling)
 - [ ] 03_metadata_extraction — 메타데이터 추출과 필터링
 

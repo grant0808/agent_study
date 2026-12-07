@@ -16,4 +16,12 @@ dependencies = [
     "langchain-community>=0.4.2",
     "langchain-classic>=1.1.0",
     "llama-index-embeddings-huggingface>=0.9.0",
+    "pypdf>=6.21.4",
+    "pymupdf>=2.2",
+    "pymupdf4llm>=2.2",
+    "beautifulsoup4>=4.15.0",
+    "llama-index-readers-file>=0.8.0",
+    "docling>=2.156.0",
+    "langchain-docling>=3.0.0",
+    "llama-index-readers-docling>=0.6.0",
 ]

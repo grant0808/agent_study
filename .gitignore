@@ -9,3 +9,4 @@ storage/
 !03_database/02_embedded_db/
 # 내려받은 벤치마크 원본
 data/benchmarks/
+tests/

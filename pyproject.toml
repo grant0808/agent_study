@@ -53,6 +53,7 @@ dependencies = [
     "llama-index-graph-stores-falkordb>=0.8.0",
     "langchain-memgraph>=0.1.18",
     "llama-index-graph-stores-memgraph>=0.7.0",
+    "rank-bm25>=0.2.2",
 ]
 
 [tool.uv]

@@ -54,8 +54,20 @@ dependencies = [
     "langchain-memgraph>=0.1.18",
     "llama-index-graph-stores-memgraph>=0.7.0",
     "rank-bm25>=0.2.2",
+    "datasets>=5.2.0",
+    "arize-phoenix-otel>=0.17.3",
+    "openinference-instrumentation-langchain>=0.1.91",
+    "openinference-instrumentation-llama-index>=4.7.12",
+    "mcp>=1.30.0",
+    "langchain-mcp-adapters>=0.3.2",
+    "llama-index-tools-mcp>=0.4.8",
+    "gradio>=6.33.0",
+    "ddgs>=9.16.1",
+    "ragas>=0.4.4",
 ]
 
 [tool.uv]
 # nltk 3.10+는 하드링크 파일을 거부한다(PermissionError). uv 기본 하드링크 설치를 복사로 바꾼다.
 link-mode = "copy"
+# ragas가 요구하는 scikit-network는 Python 3.14용 휠이 없고 Windows에서 빌드에 MSVC가 필요하다. 설치에서 뺀다.
+override-dependencies = ["scikit-network; sys_platform == 'never'"]

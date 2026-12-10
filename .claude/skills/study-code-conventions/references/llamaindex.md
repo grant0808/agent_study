@@ -38,4 +38,4 @@ Settings.embed_model = OllamaEmbedding(model_name=EMBED_MODEL, base_url=OLLAMA_B
 | GraphRAG | `PropertyGraphIndex` (기본 저장소는 메모리 `SimplePropertyGraphStore`) |
 | 그래프 DB | `llama-index-graph-stores-neo4j`의 `Neo4jPropertyGraphStore`, 그 밖에 `llama-index-graph-stores-{falkordb,memgraph}` |
 | MCP 클라이언트 | `llama-index-tools-mcp`의 `BasicMCPClient` + `McpToolSpec(...).to_tool_list_async()` |
-| 추적 | Arize Phoenix(`llama-index-callbacks-arize-phoenix`) 또는 Langfuse |
+| 추적 | Arize Phoenix: `phoenix.otel.register` + `openinference.instrumentation.llama_index.LlamaIndexInstrumentor` (05_evaluation/04_tracing) |

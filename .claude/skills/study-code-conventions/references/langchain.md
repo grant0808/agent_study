@@ -30,4 +30,4 @@ emb = OllamaEmbeddings(model=EMBED_MODEL, base_url=OLLAMA_BASE_URL)
 | 그래프 DB | `langchain-neo4j`: `Neo4jGraph`, `Neo4jVector`, `GraphCypherQAChain`. FalkorDB·Memgraph는 `langchain_community.graphs` |
 | GraphRAG | `LLMGraphTransformer` (`langchain_experimental.graph_transformers`) |
 | MCP 클라이언트 | `langchain-mcp-adapters`의 `MultiServerMCPClient` → `await client.get_tools()` |
-| 추적 | Langfuse `CallbackHandler` |
+| 추적 | Arize Phoenix: `phoenix.otel.register` + `openinference.instrumentation.langchain.LangChainInstrumentor` (05_evaluation/04_tracing). Langfuse `CallbackHandler`도 가능 |

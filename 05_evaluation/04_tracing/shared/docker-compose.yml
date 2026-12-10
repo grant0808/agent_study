@@ -1,0 +1,15 @@
+# 실행 미검증: Arize Phoenix 추적 서버(컨테이너 1개, SQLite 저장).
+# 이미지 태그는 2026-12-10 기준 최신 서버 릴리스(arize-phoenix v22.3.0)로 고정했다. 실행 전 Docker Hub에서 태그를 확인한다.
+# 루트에서: docker compose -f 05_evaluation/04_tracing/shared/docker-compose.yml up -d   (종료: down)
+# 띄운 뒤 langchain/main.py 또는 llamaindex/main.py를 실행하고 http://localhost:6006 에서 프로젝트를 고른다.
+# 계측 코드는 PHOENIX_ENDPOINT(기본 http://localhost:6006/v1/traces, HTTP OTLP)로 span을 보낸다.
+services:
+  phoenix:
+    image: arizephoenix/phoenix:22.3.0
+    ports:
+      - "6006:6006"   # UI + HTTP OTLP 수집(/v1/traces)
+      - "4317:4317"   # gRPC OTLP 수집
+    environment:
+      - PHOENIX_WORKING_DIR=/mnt/data   # SQLite DB가 여기에 생겨 재시작해도 추적이 남는다
+    volumes:
+      - "../../../storage/05_evaluation__04_tracing__phoenix:/mnt/data"
